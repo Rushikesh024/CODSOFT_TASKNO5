@@ -1,0 +1,118 @@
+// Source code is decompiled from a .class file using FernFlower decompiler (from Intellij IDEA).
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class CourseRegistrationSystem {
+   static ArrayList<Course> courses = new ArrayList();
+   static Student student;
+
+   public CourseRegistrationSystem() {
+   }
+
+   static void displayCourses() {
+      System.out.println("\n--- Available Courses ---");
+
+      for(Course var1 : courses) {
+         var1.displayCourse();
+      }
+
+   }
+
+   static void registerCourse(String var0) {
+      for(Course var2 : courses) {
+         if (var2.code.equalsIgnoreCase(var0)) {
+            if (student.registeredCourses.contains(var2.code)) {
+               System.out.println("Already registered!");
+            } else if (var2.registeredStudents >= var2.capacity) {
+               System.out.println("Course is full!");
+            } else {
+               student.registeredCourses.add(var2.code);
+               ++var2.registeredStudents;
+               System.out.println("Registration successful!");
+            }
+
+            return;
+         }
+      }
+
+      System.out.println("Course not found!");
+   }
+
+   static void dropCourse(String var0) {
+      if (student.registeredCourses.remove(var0.toUpperCase())) {
+         for(Course var2 : courses) {
+            if (var2.code.equalsIgnoreCase(var0)) {
+               --var2.registeredStudents;
+               break;
+            }
+         }
+
+         System.out.println("Course dropped successfully!");
+      } else {
+         System.out.println("You are not registered for this course!");
+      }
+
+   }
+
+   static void displayRegisteredCourses() {
+      System.out.println("\n--- Registered Courses ---");
+      if (student.registeredCourses.isEmpty()) {
+         System.out.println("No courses registered.");
+      } else {
+         for(String var1 : student.registeredCourses) {
+            System.out.println(var1);
+         }
+      }
+
+   }
+
+   public static void main(String[] var0) {
+      Scanner var1 = new Scanner(System.in);
+      courses.add(new Course("C101", "Java Programming", "Learn Java basics", 3, "Monday 10 AM"));
+      courses.add(new Course("C102", "Database Management", "Learn SQL and DBMS", 2, "Tuesday 11 AM"));
+      courses.add(new Course("C103", "Web Development", "Learn HTML and CSS", 3, "Wednesday 2 PM"));
+      System.out.print("Enter Student ID: ");
+      String var2 = var1.nextLine();
+      System.out.print("Enter Student Name: ");
+      String var3 = var1.nextLine();
+      student = new Student(var2, var3);
+
+      int var4;
+      do {
+         System.out.println("\n===== COURSE REGISTRATION =====");
+         System.out.println("1. View Available Courses");
+         System.out.println("2. Register for Course");
+         System.out.println("3. Drop Course");
+         System.out.println("4. View Registered Courses");
+         System.out.println("5. Exit");
+         System.out.print("Enter your choice: ");
+         var4 = var1.nextInt();
+         var1.nextLine();
+         switch (var4) {
+            case 1:
+               displayCourses();
+               break;
+            case 2:
+               System.out.print("Enter Course Code: ");
+               String var5 = var1.nextLine();
+               registerCourse(var5);
+               break;
+            case 3:
+               System.out.print("Enter Course Code to Drop: ");
+               String var6 = var1.nextLine();
+               dropCourse(var6);
+               break;
+            case 4:
+               displayRegisteredCourses();
+               break;
+            case 5:
+               System.out.println("Thank you!");
+               break;
+            default:
+               System.out.println("Invalid choice!");
+         }
+      } while(var4 != 5);
+
+      var1.close();
+   }
+}
