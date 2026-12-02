@@ -1,0 +1,27 @@
+// Source code is decompiled from a .class file using FernFlower decompiler (from Intellij IDEA).
+class Course {
+   String code;
+   String title;
+   String description;
+   int capacity;
+   String schedule;
+   int registeredStudents;
+
+   Course(String var1, String var2, String var3, int var4, String var5) {
+      this.code = var1;
+      this.title = var2;
+      this.description = var3;
+      this.capacity = var4;
+      this.schedule = var5;
+      this.registeredStudents = 0;
+   }
+
+   void displayCourse() {
+      System.out.println("\nCourse Code: " + this.code);
+      System.out.println("Title: " + this.title);
+      System.out.println("Description: " + this.description);
+      System.out.println("Schedule: " + this.schedule);
+      int var10001 = this.capacity - this.registeredStudents;
+      System.out.println("Available Slots: " + var10001);
+   }
+}
